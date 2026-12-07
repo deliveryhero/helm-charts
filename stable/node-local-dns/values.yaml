@@ -173,6 +173,11 @@ resources:
   limits:
     memory: 128Mi
 
+# -- Extra arguments appended to the node-cache container args.
+extraArgs: []
+  # - "-pidfile"
+  # - "/tmp/node-cache.pid"
+
 # -- Container lifecycle hooks for the node-cache pod.
 lifecycle: {}
   # preStop:
