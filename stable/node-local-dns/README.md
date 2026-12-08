@@ -1,6 +1,6 @@
 # node-local-dns
 
-![Version: 2.9.4](https://img.shields.io/badge/Version-2.9.4-informational?style=flat-square) ![AppVersion: 1.27.1](https://img.shields.io/badge/AppVersion-1.27.1-informational?style=flat-square)
+![Version: 2.10.0](https://img.shields.io/badge/Version-2.10.0-informational?style=flat-square) ![AppVersion: 1.27.1](https://img.shields.io/badge/AppVersion-1.27.1-informational?style=flat-square)
 
 A chart to install node-local-dns.
 
@@ -23,7 +23,7 @@ helm install --generate-name oci://ghcr.io/deliveryhero/helm-charts/node-local-d
 To install a specific version of this chart:
 
 ```console
-helm install --generate-name oci://ghcr.io/deliveryhero/helm-charts/node-local-dns --version 2.9.4
+helm install --generate-name oci://ghcr.io/deliveryhero/helm-charts/node-local-dns --version 2.10.0
 ```
 
 To install the chart with the release name `my-release`:
@@ -79,6 +79,7 @@ helm install my-release oci://ghcr.io/deliveryhero/helm-charts/node-local-dns -f
 | dashboard | object | `{"annotations":{},"enabled":false,"label":"grafana_dashboard","namespace":"kube-system"}` | https://github.com/grafana/helm-charts/blob/main/charts/grafana/README.md |
 | dashboard.label | string | `"grafana_dashboard"` | label that grafana sidecar is configured to look for |
 | dashboard.namespace | string | `"kube-system"` | namespace where grafana sidecar is configured to look for dashboards. e.g. "monitoring" |
+| extraArgs | list | `[]` | Extra arguments appended to the node-cache container args. |
 | fullnameOverride | string | `""` |  |
 | image.repository | string | `"registry.k8s.io/dns/k8s-dns-node-cache"` |  |
 | image.tag | string | `""` | Overrides the image tag whose default is the chart appVersion. |
