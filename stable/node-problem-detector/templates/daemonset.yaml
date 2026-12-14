@@ -45,6 +45,7 @@ spec:
       hostNetwork: {{ .Values.hostNetwork }}
       hostPID: {{ .Values.hostPID }}
       hostUsers: {{ .Values.hostUsers }}
+      shareProcessNamespace: {{ .Values.shareProcessNamespace }}
       dnsPolicy: {{ .Values.dnsPolicy }}
       {{- if .Values.dnsConfig }}
       dnsConfig: {{ toYaml .Values.dnsConfig | nindent 8 }}
