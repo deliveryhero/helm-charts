@@ -83,6 +83,10 @@ hostPID: false
 # Default is true (uses host user namespace).
 # See [Use a User Namespace With a Pod](https://kubernetes.io/docs/tasks/configure-pod-container/user-namespaces/).
 hostUsers: true
+# shareProcessNamespace -- Share one process namespace between the pod's containers, so the pause container runs as PID 1 and reaps orphaned processes.
+# Without it, node-problem-detector is PID 1 in its container and does not reap orphans, so a custom plugin that leaves child processes behind accumulates zombies.
+# See [Share Process Namespace between Containers in a Pod](https://kubernetes.io/docs/tasks/configure-pod-container/share-process-namespace/).
+shareProcessNamespace: false
 dnsPolicy: "ClusterFirst"
 dnsConfig: {}
   # options:
