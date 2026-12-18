@@ -20,4 +20,10 @@ spec:
     {{- with .Values.config.upstreamServiceSelector }}
     {{- toYaml . | nindent 4 }}
     {{- end }}
+  {{- with .Values.config.upstreamServiceTrafficDistribution }}
+  {{- if semverCompare "<1.30.0-0" .Capabilities.KubeVersion.Version }}
+    {{- fail "trafficDistribution requires Kubernetes >=1.30" }}
+  {{- end }}
+  trafficDistribution: {{ . }}
+  {{- end }}
 {{- end -}}
