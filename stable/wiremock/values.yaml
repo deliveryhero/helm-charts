@@ -59,6 +59,7 @@ nodeSelector: {}
 tolerations: []
 affinity: {}
 
+# replicas -- number of pods, only used when `hpa.enabled` is `false`
 replicas: 1
 strategy:
   type: RollingUpdate

@@ -1,6 +1,6 @@
 # wiremock
 
-![Version: 1.4.7](https://img.shields.io/badge/Version-1.4.7-informational?style=flat-square) ![AppVersion: 2.26.0](https://img.shields.io/badge/AppVersion-2.26.0-informational?style=flat-square)
+![Version: 1.4.8](https://img.shields.io/badge/Version-1.4.8-informational?style=flat-square) ![AppVersion: 2.26.0](https://img.shields.io/badge/AppVersion-2.26.0-informational?style=flat-square)
 
 A service virtualization tool (some call it mock server) for testing purposes.
 
@@ -88,7 +88,7 @@ helm install --generate-name oci://ghcr.io/deliveryhero/helm-charts/wiremock
 To install a specific version of this chart:
 
 ```console
-helm install --generate-name oci://ghcr.io/deliveryhero/helm-charts/wiremock --version 1.4.7
+helm install --generate-name oci://ghcr.io/deliveryhero/helm-charts/wiremock --version 1.4.8
 ```
 
 To install the chart with the release name `my-release`:
@@ -157,7 +157,7 @@ helm install my-release oci://ghcr.io/deliveryhero/helm-charts/wiremock -f value
 | podAnnotations | object | `{}` |  |
 | probes.liveness | bool | `true` |  |
 | probes.readiness | bool | `true` |  |
-| replicas | int | `1` |  |
+| replicas | int | `1` | number of pods, only used when `hpa.enabled` is `false` |
 | resources.limits.cpu | int | `2` |  |
 | resources.limits.memory | string | `"3Gi"` |  |
 | resources.requests.cpu | int | `1` |  |
