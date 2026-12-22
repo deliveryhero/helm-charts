@@ -1,6 +1,6 @@
 apiVersion: v2
 name: wiremock
-version: 1.4.7
+version: 1.4.8
 appVersion: "2.26.0"
 home: http://wiremock.org/
 sources:

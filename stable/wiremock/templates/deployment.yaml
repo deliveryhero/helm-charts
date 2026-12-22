@@ -13,7 +13,9 @@ spec:
   selector:
     matchLabels:
 {{ include "wiremock.selector.labels" . | indent 6 }}
+{{- if not .Values.hpa.enabled }}
   replicas: {{ .Values.replicas }}
+{{- end }}
 {{- with .Values.strategy }}
   strategy:
 {{ toYaml . | trim | indent 4 }}
